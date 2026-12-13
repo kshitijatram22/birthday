@@ -20,6 +20,10 @@
     return Math.random() * (max - min) + min;
   }
 
+  /* Decorative symbols used by the floating hearts/stars.
+     Declared up-front so they are ready before anything runs. */
+  var HEART_SYMBOLS = ["❤️", "💖", "💕", "✨", "⭐", "🌸", "💫", "🤍"];
+
   /* =======================================================
      1) COUNTDOWN & MIDNIGHT BIRTHDAY REVEAL
      Target: 13 December 2026, 12:00 AM IST
@@ -77,22 +81,24 @@
     if (secondsEl) secondsEl.textContent = pad(seconds);
   }
 
-  updateCountdown();
-  window.setInterval(updateCountdown, 1000);
+  /* NOTE: the countdown is started at the very END of this file,
+     after every other feature is wired up, so a countdown problem
+     can never break the rest of the page. */
 
   /* =======================================================
      2) FLOATING HEARTS & TWINKLING STARS
   ======================================================= */
-  var HEART_SYMBOLS = ["❤️", "💖", "💕", "✨", "⭐", "🌸", "💫", "🤍"];
 
   function spawnHearts(layerId, count) {
     var layer = $(layerId);
     if (!layer || reduceMotion) return;
 
+    var symbols = HEART_SYMBOLS && HEART_SYMBOLS.length ? HEART_SYMBOLS : ["❤️", "✨"];
+
     for (var i = 0; i < count; i++) {
       var particle = document.createElement("span");
       particle.className = "particle";
-      particle.textContent = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+      particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
       particle.style.left = rand(2, 96) + "%";
       particle.style.fontSize = rand(14, 30) + "px";
       particle.style.animationDuration = rand(9, 18) + "s";
@@ -484,10 +490,21 @@
     }
   }
 
+  /* The audio file is only loaded when the button is clicked.
+     This way a missing images/birthday-song.mp3 never throws a
+     console error while the page is loading. */
+  var MUSIC_SRC = "images/birthday-song.mp3";
+
+  function ensureMusicLoaded() {
+    if (!audio || audio.getAttribute("src")) return;
+    audio.setAttribute("src", MUSIC_SRC);
+  }
+
   /* Try to start the music (browsers may block it before a click) */
   function playMusic(auto) {
     if (!audio || !musicAvailable) return;
     if (auto && !userTriedToPlay) return; // never force-play before user interaction
+    if (!audio.getAttribute("src")) return; // nothing loaded yet
 
     var playPromise = audio.play();
     if (playPromise && typeof playPromise.then === "function") {
@@ -502,19 +519,11 @@
   }
 
   if (audio) {
-    // The audio file is missing -> show a friendly status, keep the button harmless
+    // The audio file is missing -> friendly status, button stays harmless
     audio.addEventListener("error", function () {
       musicAvailable = false;
       setMusicUI(false);
     });
-
-    // Some browsers only fire "canplay" (never "error") for missing files
-    window.setTimeout(function () {
-      if (audio.readyState === 0 && audio.networkState === 3) {
-        musicAvailable = false;
-        setMusicUI(false);
-      }
-    }, 3000);
 
     audio.addEventListener("ended", function () {
       setMusicUI(false);
@@ -534,6 +543,7 @@
       }
 
       if (audio.paused) {
+        ensureMusicLoaded();
         playMusic(false);
       } else {
         audio.pause();
@@ -565,4 +575,21 @@
       target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
   });
+
+  /* =======================================================
+     10) START THE COUNTDOWN LAST
+     Everything above is now safely wired up, so the countdown
+     (and the instant birthday reveal after midnight) can run
+     without any risk of breaking the rest of the page.
+  ======================================================= */
+  try {
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  } catch (error) {
+    // Last-resort safety net: still show the birthday screen
+    showBirthdayReveal();
+    if (window.console && console.warn) {
+      console.warn("Countdown fallback:", error);
+    }
+  }
 })();

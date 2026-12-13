@@ -20,7 +20,9 @@
 
     <!-- =========================================================
        FLOATING MUSIC CONTROL
-       -> Put your audio file at: images/birthday-song.mp3
+       -> Optional: put your audio file at images/birthday-song.mp3
+          (it is only loaded when the button is clicked, so a
+          missing file never causes errors)
   ========================================================== -->
     <div class="music-player" id="musicPlayer">
       <button
@@ -34,12 +36,7 @@
       </button>
       <span class="music-status" id="musicStatus">Music off</span>
     </div>
-    <audio
-      id="birthdayMusic"
-      src="images/birthday-song.mp3"
-      loop
-      preload="auto"
-    ></audio>
+    <audio id="birthdayMusic" loop preload="none"></audio>
 
     <!-- =========================================================
        SECTION 1 — BIRTHDAY COUNTDOWN & WELCOME
@@ -144,8 +141,8 @@
 
     <!-- =========================================================
        SECTION 3 — PHOTO GALLERY
-       -> Drop your photos into the images/ folder using the
-          exact names below (photo1.jpg ... photo7.jpg).
+       -> Photos live in the images/ folder and are named
+          photo1.jpeg ... photo10.jpeg (easy to change).
        -> Any missing photo automatically shows a pretty
           placeholder instead of a broken image icon.
   ========================================================== -->
@@ -275,54 +272,50 @@
           </figure>
 
           <figure
-            class="photo polaroid reveal"
-            data-caption="Pure happiness 🌷"
+            class="photo modern reveal"
+            data-caption="Good times only 🥰"
           >
             <div class="photo-frame">
               <img
                 class="gallery-img"
                 src="images/photo8.jpeg"
-                alt="Memory seven"
+                alt="Memory eight"
                 loading="lazy"
               />
             </div>
-            <figcaption class="photo-caption handwriting">
-              Pure happiness 🌷
-            </figcaption>
+            <figcaption class="photo-caption">Good times only 🥰</figcaption>
           </figure>
 
           <figure
-            class="photo polaroid reveal"
-            data-caption="Pure happiness 🌷"
+            class="photo polaroid tilt-left reveal"
+            data-caption="Candid & cute 🌼"
           >
             <div class="photo-frame">
               <img
                 class="gallery-img"
                 src="images/photo9.jpeg"
-                alt="Memory seven"
+                alt="Memory nine"
                 loading="lazy"
               />
             </div>
             <figcaption class="photo-caption handwriting">
-              Pure happiness 🌷
+              Candid &amp; cute 🌼
             </figcaption>
           </figure>
 
           <figure
-            class="photo polaroid reveal"
-            data-caption="Pure happiness 🌷"
+            class="photo modern photo-wide reveal"
+            data-caption="Golden memories 🌟"
           >
             <div class="photo-frame">
               <img
                 class="gallery-img"
                 src="images/photo10.jpeg"
-                alt="Memory seven"
+                alt="Memory ten"
                 loading="lazy"
               />
             </div>
-            <figcaption class="photo-caption handwriting">
-              Pure happiness 🌷
-            </figcaption>
+            <figcaption class="photo-caption">Golden memories 🌟</figcaption>
           </figure>
         </div>
       </div>
